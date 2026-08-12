@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Menuka ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh; overflow:hidden; font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+  color:#fff; background:#070714;
+}
+canvas{position:fixed;inset:0;z-index:0}
+.wrap{position:relative;z-index:2;min-height:100vh;display:grid;place-items:center;padding:22px}
+.card{
+  width:min(430px,94vw); padding:34px 24px; text-align:center;
+  border:1px solid rgba(255,255,255,.14); border-radius:28px;
+  background:rgba(14,12,31,.72); backdrop-filter:blur(16px);
+  box-shadow:0 20px 80px rgba(0,0,0,.55);
+}
+.small{letter-spacing:3px;text-transform:uppercase;font-size:11px;opacity:.7}
+h1{font-size:clamp(38px,12vw,64px);margin:12px 0 4px}
+.name{background:linear-gradient(90deg,#ff6fae,#cda7ff,#75d9ff);-webkit-background-clip:text;color:transparent}
+.sub{font-size:16px;opacity:.8;margin-bottom:25px}
+button{
+  border:0;border-radius:999px;padding:14px 24px;font-weight:700;font-size:15px;
+  color:#fff;background:linear-gradient(135deg,#ff4f9a,#8d6bff);
+  box-shadow:0 8px 30px rgba(255,79,154,.3);cursor:pointer;
+}
+button:active{transform:scale(.97)}
+.letter{display:none;margin-top:24px;line-height:1.7;font-size:15px;opacity:.95}
+.letter.show{display:block;animation:up .8s ease}
+.end{margin-top:22px;font-weight:700;font-size:18px}
+.heart{position:fixed;z-index:1;bottom:-30px;font-size:18px;animation:float linear forwards;pointer-events:none}
+.confetti{position:fixed;z-index:5;top:-20px;width:7px;height:12px;animation:fall 3s linear forwards}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:0}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<div class="wrap">
+  <main class="card">
+    <div class="small">a little surprise for</div>
+    <h1>Happy Birthday<br><span class="name">Menuka ❤️</span></h1>
+    <p class="sub">Tonight, this little corner of the internet is only for you.</p>
+    <button id="open">Open your surprise ✨</button>
+
+    <div class="letter" id="letter">
+      <p>
+        Menuka, I don't need a perfect reason to smile when I have you.
+        Today is your day, so I just want you to know how special you are to me. ❤️
+      </p>
+      <br>
+      <p>
+        May this year bring you countless reasons to laugh, dreams that come true,
+        and moments you'll never want to forget. ✨
+      </p>
+      <br>
+      <p>
+        And selfishly… I hope I get to be part of many of those moments. 🫶🏻
+      </p>
+      <div class="end">Happy Birthday, my favourite person. ❤️</div>
+    </div>
+  </main>
+</div>
+
+<script>
+const canvas=document.getElementById("stars"),ctx=canvas.getContext("2d");
+let stars=[];
+function resize(){
+  canvas.width=innerWidth*devicePixelRatio; canvas.height=innerHeight*devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  stars=Array.from({length:Math.min(180,Math.floor(innerWidth/4))},()=>({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.2,a:Math.random(),s:Math.random()*.015+.004
+  }));
+}
+function draw(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  for(const p of stars){
+    p.a+=p.s;if(p.a>1||p.a<0)p.s*=-1;
+    ctx.globalAlpha=Math.max(.15,Math.min(1,p.a));
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;requestAnimationFrame(draw);
+}
+addEventListener("resize",resize);resize();draw();
+
+function hearts(){
+  const h=document.createElement("div");h.className="heart";h.textContent=["❤️","💖","💕","✨"][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+"vw";h.style.animationDuration=(4+Math.random()*5)+"s";
+  document.body.appendChild(h);setTimeout(()=>h.remove(),9000);
+}
+setInterval(hearts,450);
+
+document.getElementById("open").onclick=()=>{
+  document.getElementById("letter").classList.add("show");
+  document.getElementById("open").style.display="none";
+  for(let i=0;i<90;i++){
+    const c=document.createElement("i");c.className="confetti";
+    c.style.left=Math.random()*100+"vw";c.style.animationDelay=Math.random()*.8+"s";
+    c.style.transform=`rotate(${Math.random()*360}deg)`;
+    c.style.background=`hsl(${Math.random()*360},90%,70%)`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),4000);
+  }
+};
+</script>
+</body>
+</html>
